@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Threat Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>IoT Cyber Security Threat Detection</h1>
+        <p>Enter network traffic parameters to detect potential threats using Deep Learning.</p>
+        
+        <form id="predictionForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Packet Size</label>
+                    <input type="number" id="packet_size" value="512" required>
+                </div>
+                <div class="form-group">
+                    <label>Protocol</label>
+                    <select id="protocol" required>
+                        <option value="TCP">TCP</option>
+                        <option value="UDP">UDP</option>
+                        <option value="ICMP">ICMP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Source Port</label>
+                    <input type="number" id="source_port" value="80" required>
+                </div>
+                <div class="form-group">
+                    <label>Destination Port</label>
+                    <input type="number" id="destination_port" value="8080" required>
+                </div>
+                <div class="form-group">
+                    <label>Failed Login Attempts</label>
+                    <input type="number" id="failed_login_attempts" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Data Transfer Rate (kbps)</label>
+                    <input type="number" id="data_transfer_rate_kbps" value="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Malware Signature Detected</label>
+                    <select id="malware_signature_detected" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Unusual Traffic</label>
+                    <select id="unusual_traffic" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" id="submitBtn">Detect Threat</button>
+        </form>
+
+        <div id="result" class="result-card hidden">
+            <h3>Detection Result</h3>
+            <p>Threat Level: <span id="threatLevel" class="highlight"></span></p>
+            <p>Confidence: <span id="confidence"></span></p>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
