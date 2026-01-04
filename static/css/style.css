@@ -190,7 +190,7 @@ input:focus, select:focus {
 }
 
 .stat-item {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .stat-item label {
@@ -206,9 +206,24 @@ input:focus, select:focus {
     font-weight: 800;
 }
 
-.chart-wrapper {
-    height: 300px;
+/* Multiple Charts Layout */
+.charts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
     margin-top: 2rem;
+}
+
+.chart-box {
+    height: 300px;
+    width: 100%;
+}
+
+@media (min-width: 600px) {
+    .charts-container {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Data Table */
@@ -252,29 +267,5 @@ input:focus, select:focus {
 .threat-tag.low { background: #dcfce7; color: #15803d; }
 .threat-tag.medium { background: #fef3c7; color: #b45309; }
 .threat-tag.high { background: #fee2e2; color: #b91c1c; }
-
-/* About Styles */
-.about-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-.tech-stack {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin-top: 1rem;
-}
-
-.tech-stack span {
-    background: #f1f5f9;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
 
 .hidden { display: none; }

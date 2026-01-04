@@ -81,7 +81,7 @@
                     </form>
                 </div>
 
-                <div id="result" class="result-card card hidden animate__animated animate__slideInRight">
+                <div id="result" class="result-card card hidden">
                     <div class="result-header">
                         <h3><i class="fas fa-poll"></i> Analysis Result</h3>
                         <div id="statusBadge" class="badge"></div>
@@ -97,8 +97,15 @@
                                 <span id="confidence" class="stat-value"></span>
                             </div>
                         </div>
-                        <div class="chart-wrapper">
-                            <canvas id="predictionChart"></canvas>
+                        
+                        <!-- Multiple Charts Section -->
+                        <div class="charts-container">
+                            <div class="chart-box">
+                                <canvas id="predictionChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="featuresChart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>

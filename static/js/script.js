@@ -1,4 +1,5 @@
 let predictionChart = null;
+let featuresChart = null;
 
 document.getElementById('predictionForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -8,7 +9,7 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
 
-    const data = {
+    const formData = {
         packet_size: document.getElementById('packet_size').value,
         protocol: document.getElementById('protocol').value,
         source_port: document.getElementById('source_port').value,
@@ -25,14 +26,14 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(data)
+            body: JSON.stringify(formData)
         });
 
         const result = await response.json();
 
         if (response.ok) {
             resultDiv.classList.remove('hidden');
-            resultDiv.classList.add('animate__animated', 'animate__fadeInRight');
+            resultDiv.classList.add('animate__animated', 'animate__fadeIn');
             
             document.getElementById('threatLevel').textContent = result.threat_level;
             document.getElementById('confidence').textContent = result.confidence;
@@ -40,25 +41,15 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
             const badge = document.getElementById('statusBadge');
             badge.textContent = result.threat_level;
             
-            // Color coding
-            const highlight = document.getElementById('threatLevel');
-            let color = '#22c55e'; // Low
-            let bg = 'rgba(34, 197, 94, 0.1)';
-            if (result.threat_level === 'High') {
-                color = '#ef4444';
-                bg = 'rgba(239, 68, 68, 0.1)';
-            } else if (result.threat_level === 'Medium') {
-                color = '#f59e0b';
-                bg = 'rgba(245, 158, 11, 0.1)';
-            }
-            highlight.style.color = color;
+            let color = '#22c55e'; 
+            if (result.threat_level === 'High') color = '#ef4444';
+            else if (result.threat_level === 'Medium') color = '#f59e0b';
+            
+            document.getElementById('threatLevel').style.color = color;
             badge.style.backgroundColor = color;
             badge.style.color = 'white';
 
-            // Update Graph
-            updateChart(result.probabilities);
-            
-            // Scroll to result
+            updateCharts(result.probabilities, formData);
             resultDiv.scrollIntoView({ behavior: 'smooth' });
         } else {
             alert('Error: ' + result.error);
@@ -72,51 +63,70 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
     }
 });
 
-function updateChart(probabilities) {
-    const ctx = document.getElementById('predictionChart').getContext('2d');
-    const labels = Object.keys(probabilities);
-    const data = Object.values(probabilities).map(p => p * 100);
-
-    if (predictionChart) {
-        predictionChart.destroy();
-    }
-
-    predictionChart = new Chart(ctx, {
+function updateCharts(probabilities, formData) {
+    // 1. Threat Probability Chart (Doughnut)
+    const ctxProb = document.getElementById('predictionChart').getContext('2d');
+    if (predictionChart) predictionChart.destroy();
+    predictionChart = new Chart(ctxProb, {
         type: 'doughnut',
         data: {
-            labels: labels,
+            labels: Object.keys(probabilities),
             datasets: [{
-                data: data,
-                backgroundColor: labels.map(label => {
-                    if (label === 'High') return '#ef4444';
-                    if (label === 'Medium') return '#f59e0b';
-                    return '#22c55e';
-                }),
-                borderWidth: 0,
-                hoverOffset: 10
+                data: Object.values(probabilities).map(p => p * 100),
+                backgroundColor: ['#ef4444', '#22c55e', '#f59e0b'], // High, Low, Medium
+                borderWidth: 0
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        usePointStyle: true,
-                        padding: 20,
-                        font: { size: 12, family: "'Inter', sans-serif" }
-                    }
-                },
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            return ` ${context.label}: ${context.raw.toFixed(1)}%`;
-                        }
-                    }
+                legend: { position: 'bottom' },
+                title: { display: true, text: 'Threat Distribution (%)' }
+            },
+            cutout: '60%'
+        }
+    });
+
+    // 2. Feature Analysis Chart (Radar)
+    const ctxFeat = document.getElementById('featuresChart').getContext('2d');
+    if (featuresChart) featuresChart.destroy();
+    
+    // Normalize some values for visualization
+    const normalizedData = [
+        Math.min(formData.packet_size / 1500, 1) * 100,
+        (formData.failed_login_attempts / 10) * 100,
+        Math.min(formData.data_transfer_rate_kbps / 5000, 1) * 100,
+        formData.malware_signature_detected * 100,
+        formData.unusual_traffic * 100
+    ];
+
+    featuresChart = new Chart(ctxFeat, {
+        type: 'radar',
+        data: {
+            labels: ['Packet Size', 'Failed Logins', 'Transfer Rate', 'Malware', 'Unusual Traffic'],
+            datasets: [{
+                label: 'Normalized Input Values',
+                data: normalizedData,
+                backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                borderColor: '#2563eb',
+                pointBackgroundColor: '#2563eb',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { display: false }
                 }
             },
-            cutout: '70%'
+            plugins: {
+                title: { display: true, text: 'Network Feature Analysis' }
+            }
         }
     });
 }
