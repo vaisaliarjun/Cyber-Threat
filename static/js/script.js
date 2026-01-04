@@ -6,7 +6,7 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
     const submitBtn = document.getElementById('submitBtn');
     const resultDiv = document.getElementById('result');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Analyzing...';
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
 
     const data = {
         packet_size: document.getElementById('packet_size').value,
@@ -31,19 +31,29 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
         const result = await response.json();
 
         if (response.ok) {
+            resultDiv.classList.remove('hidden');
+            resultDiv.classList.add('animate__animated', 'animate__fadeInRight');
+            
             document.getElementById('threatLevel').textContent = result.threat_level;
             document.getElementById('confidence').textContent = result.confidence;
-            resultDiv.classList.remove('hidden');
             
-            // Color coding based on threat level
-            const highlight = document.querySelector('.highlight');
-            let color = '#27ae60'; // Low
+            const badge = document.getElementById('statusBadge');
+            badge.textContent = result.threat_level;
+            
+            // Color coding
+            const highlight = document.getElementById('threatLevel');
+            let color = '#22c55e'; // Low
+            let bg = 'rgba(34, 197, 94, 0.1)';
             if (result.threat_level === 'High') {
-                color = '#e74c3c';
+                color = '#ef4444';
+                bg = 'rgba(239, 68, 68, 0.1)';
             } else if (result.threat_level === 'Medium') {
-                color = '#f39c12';
+                color = '#f59e0b';
+                bg = 'rgba(245, 158, 11, 0.1)';
             }
             highlight.style.color = color;
+            badge.style.backgroundColor = color;
+            badge.style.color = 'white';
 
             // Update Graph
             updateChart(result.probabilities);
@@ -58,7 +68,7 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
         alert('An error occurred during detection.');
     } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Detect Threat';
+        submitBtn.innerHTML = '<i class="fas fa-search"></i> Start Analysis';
     }
 });
 
@@ -72,39 +82,41 @@ function updateChart(probabilities) {
     }
 
     predictionChart = new Chart(ctx, {
-        type: 'bar',
+        type: 'doughnut',
         data: {
             labels: labels,
             datasets: [{
-                label: 'Confidence (%)',
                 data: data,
                 backgroundColor: labels.map(label => {
-                    if (label === 'High') return 'rgba(231, 76, 60, 0.7)';
-                    if (label === 'Medium') return 'rgba(243, 156, 18, 0.7)';
-                    return 'rgba(46, 204, 113, 0.7)';
+                    if (label === 'High') return '#ef4444';
+                    if (label === 'Medium') return '#f59e0b';
+                    return '#22c55e';
                 }),
-                borderColor: labels.map(label => {
-                    if (label === 'High') return 'rgba(231, 76, 60, 1)';
-                    if (label === 'Medium') return 'rgba(243, 156, 18, 1)';
-                    return 'rgba(46, 204, 113, 1)';
-                }),
-                borderWidth: 1
+                borderWidth: 0,
+                hoverOffset: 10
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100
-                }
-            },
             plugins: {
                 legend: {
-                    display: false
+                    position: 'bottom',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        font: { size: 12, family: "'Inter', sans-serif" }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ` ${context.label}: ${context.raw.toFixed(1)}%`;
+                        }
+                    }
                 }
-            }
+            },
+            cutout: '70%'
         }
     });
 }

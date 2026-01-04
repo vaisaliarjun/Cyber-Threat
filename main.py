@@ -45,16 +45,18 @@ def train_model():
     X_train = scaler.fit_transform(X_train)
     X_test = scaler.transform(X_test)
     
-    # Simple Deep Learning Model
+    # Deep Learning Model
     model = Sequential([
-        Dense(64, activation='relu', input_shape=(X_train.shape[1],)),
+        Dense(128, activation='relu', input_shape=(X_train.shape[1],)),
+        Dropout(0.3),
+        Dense(64, activation='relu'),
         Dropout(0.2),
         Dense(32, activation='relu'),
         Dense(len(le_target.classes_), activation='softmax')
     ])
     
     model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
-    model.fit(X_train, y_train, epochs=10, batch_size=32, verbose=0)
+    model.fit(X_train, y_train, epochs=30, batch_size=32, verbose=0)
     
     # Save artifacts
     model.save(MODEL_PATH)
@@ -91,6 +93,16 @@ load_resources()
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/dataset')
+def dataset_page():
+    df = pd.read_excel(DATASET_PATH)
+    data = df.head(50).to_dict(orient='records')
+    return render_template('dataset.html', data=data)
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
 
 @app.route('/predict', methods=['POST'])
 def predict():

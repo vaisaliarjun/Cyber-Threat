@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Threat Detection | Dataset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+    <nav class="navbar animate__animated animate__fadeInDown">
+        <div class="nav-content">
+            <div class="logo"><i class="fas fa-shield-alt"></i> IoT-Guard</div>
+            <ul class="nav-links">
+                <li><a href="/">Detection</a></li>
+                <li><a href="/dataset" class="active">Dataset</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container animate__animated animate__fadeIn">
+            <header class="page-header">
+                <h1>Training Dataset</h1>
+                <p>Raw IoT network traffic used for model training (Top 50 records)</p>
+            </header>
+
+            <div class="card table-card animate__animated animate__fadeInUp">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Protocol</th>
+                                <th>S-Port</th>
+                                <th>D-Port</th>
+                                <th>Failed</th>
+                                <th>Rate</th>
+                                <th>Threat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in data %}
+                            <tr>
+                                <td>{{ row.packet_size }}</td>
+                                <td><span class="protocol-tag">{{ row.protocol }}</span></td>
+                                <td>{{ row.source_port }}</td>
+                                <td>{{ row.destination_port }}</td>
+                                <td>{{ row.failed_login_attempts }}</td>
+                                <td>{{ row.data_transfer_rate_kbps }}</td>
+                                <td><span class="threat-tag {{ row.threat_level|lower }}">{{ row.threat_level }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

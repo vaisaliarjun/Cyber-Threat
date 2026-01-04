@@ -3,73 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IoT Threat Detection</title>
+    <title>IoT Threat Detection | Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <!-- Load Chart.js for graphing -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 </head>
 <body>
-    <div class="container">
-        <h1>IoT Cyber Security Threat Detection</h1>
-        <p>Enter network traffic parameters to detect potential threats using Deep Learning.</p>
-        
-        <form id="predictionForm">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Packet Size</label>
-                    <input type="number" id="packet_size" value="512" required>
-                </div>
-                <div class="form-group">
-                    <label>Protocol</label>
-                    <select id="protocol" required>
-                        <option value="TCP">TCP</option>
-                        <option value="UDP">UDP</option>
-                        <option value="ICMP">ICMP</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Source Port</label>
-                    <input type="number" id="source_port" value="80" required>
-                </div>
-                <div class="form-group">
-                    <label>Destination Port</label>
-                    <input type="number" id="destination_port" value="8080" required>
-                </div>
-                <div class="form-group">
-                    <label>Failed Login Attempts</label>
-                    <input type="number" id="failed_login_attempts" value="0" required>
-                </div>
-                <div class="form-group">
-                    <label>Data Transfer Rate (kbps)</label>
-                    <input type="number" id="data_transfer_rate_kbps" value="100" required>
-                </div>
-                <div class="form-group">
-                    <label>Malware Signature Detected</label>
-                    <select id="malware_signature_detected" required>
-                        <option value="0">No</option>
-                        <option value="1">Yes</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Unusual Traffic</label>
-                    <select id="unusual_traffic" required>
-                        <option value="0">No</option>
-                        <option value="1">Yes</option>
-                    </select>
-                </div>
-            </div>
-            <button type="submit" id="submitBtn">Detect Threat</button>
-        </form>
+    <nav class="navbar animate__animated animate__fadeInDown">
+        <div class="nav-content">
+            <div class="logo"><i class="fas fa-shield-alt"></i> IoT-Guard</div>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Detection</a></li>
+                <li><a href="/dataset">Dataset</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
 
-        <div id="result" class="result-card hidden">
-            <h3>Detection Result</h3>
-            <div class="result-content">
-                <div class="result-text">
-                    <p>Threat Level: <span id="threatLevel" class="highlight"></span></p>
-                    <p>Confidence: <span id="confidence"></span></p>
+    <div class="main-content">
+        <div class="container animate__animated animate__fadeIn">
+            <header class="page-header">
+                <h1>AI-Powered Threat Analysis</h1>
+                <p>Advanced Deep Learning for IoT Network Security</p>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="form-card card animate__animated animate__slideInLeft">
+                    <form id="predictionForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label><i class="fas fa-box"></i> Packet Size</label>
+                                <input type="number" id="packet_size" value="512" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-network-wired"></i> Protocol</label>
+                                <select id="protocol" required>
+                                    <option value="TCP">TCP</option>
+                                    <option value="UDP">UDP</option>
+                                    <option value="ICMP">ICMP</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-door-open"></i> Source Port</label>
+                                <input type="number" id="source_port" value="80" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-door-closed"></i> Destination Port</label>
+                                <input type="number" id="destination_port" value="8080" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-user-times"></i> Failed Logins</label>
+                                <input type="number" id="failed_login_attempts" value="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-tachometer-alt"></i> Transfer Rate (kbps)</label>
+                                <input type="number" id="data_transfer_rate_kbps" value="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-virus"></i> Malware Signature</label>
+                                <select id="malware_signature_detected" required>
+                                    <option value="0">Not Detected</option>
+                                    <option value="1">Detected</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-exclamation-triangle"></i> Unusual Traffic</label>
+                                <select id="unusual_traffic" required>
+                                    <option value="0">Normal</option>
+                                    <option value="1">Unusual</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" id="submitBtn">
+                            <i class="fas fa-search"></i> Start Analysis
+                        </button>
+                    </form>
                 </div>
-                <div class="chart-container">
-                    <canvas id="predictionChart"></canvas>
+
+                <div id="result" class="result-card card hidden animate__animated animate__slideInRight">
+                    <div class="result-header">
+                        <h3><i class="fas fa-poll"></i> Analysis Result</h3>
+                        <div id="statusBadge" class="badge"></div>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-stats">
+                            <div class="stat-item">
+                                <label>Threat Level</label>
+                                <span id="threatLevel" class="stat-value"></span>
+                            </div>
+                            <div class="stat-item">
+                                <label>Model Confidence</label>
+                                <span id="confidence" class="stat-value"></span>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="predictionChart"></canvas>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
