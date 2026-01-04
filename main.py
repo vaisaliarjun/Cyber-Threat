@@ -97,7 +97,7 @@ def index():
 @app.route('/dataset')
 def dataset_page():
     df = pd.read_excel(DATASET_PATH)
-    data = df.head(50).to_dict(orient='records')
+    data = df.to_dict(orient='records')
     return render_template('dataset.html', data=data)
 
 @app.route('/about')
