@@ -12,10 +12,11 @@ body {
     background-color: #fff;
     padding: 2rem;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    max-width: 900px;
     width: 95%;
     text-align: center;
+    margin: 20px;
 }
 
 h1 {
@@ -74,9 +75,30 @@ button:hover {
     margin-top: 2rem;
     padding: 1.5rem;
     border-radius: 8px;
-    background-color: #e8f4fd;
-    border-left: 5px solid #3498db;
+    background-color: #fff;
+    border: 1px solid #eee;
     text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.result-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-text {
+    flex: 1;
+    min-width: 200px;
+}
+
+.chart-container {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    height: 250px;
 }
 
 .hidden {
@@ -89,5 +111,5 @@ button:hover {
 }
 
 #threatLevel {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
 }

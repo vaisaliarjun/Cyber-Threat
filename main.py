@@ -9,6 +9,15 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Dropout
 import pickle
 
+# Requirements:
+# flask
+# flask-cors
+# pandas
+# openpyxl
+# scikit-learn
+# tensorflow
+# numpy
+
 app = Flask(__name__)
 CORS(app)
 
@@ -105,9 +114,13 @@ def predict():
         threat_level = le_target.inverse_transform([class_idx])[0]
         confidence = float(np.max(prediction))
         
+        # Format probabilities for the graph
+        probs = {le_target.classes_[i]: float(prediction[0][i]) for i in range(len(le_target.classes_))}
+        
         return jsonify({
             'threat_level': threat_level,
-            'confidence': f"{confidence*100:.2f}%"
+            'confidence': f"{confidence*100:.2f}%",
+            'probabilities': probs
         })
     except Exception as e:
         return jsonify({'error': str(e)}), 400
