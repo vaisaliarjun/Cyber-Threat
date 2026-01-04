@@ -75,18 +75,9 @@ le_target = None
 
 def load_resources():
     global model, scaler, le_protocol, le_target
-    if not os.path.exists(MODEL_PATH):
-        print("Training model...")
-        model, scaler, le_protocol, le_target = train_model()
-    else:
-        from tensorflow.keras.models import load_model
-        model = load_model(MODEL_PATH)
-        with open(SCALER_PATH, 'rb') as f:
-            scaler = pickle.load(f)
-        with open(ENCODER_PATH, 'rb') as f:
-            artifacts = pickle.load(f)
-            le_protocol = artifacts['protocol']
-            le_target = artifacts['target']
+    # Always retrain if we want the new data to be active
+    print("Training model with updated dataset...")
+    model, scaler, le_protocol, le_target = train_model()
 
 load_resources()
 
