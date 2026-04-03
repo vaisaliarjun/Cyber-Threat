@@ -1,0 +1,246 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                   IoT SENTINEL ALERT SYSTEM                        ║
+║                    🚨 QUICK REFERENCE GUIDE 🚨                     ║
+╚════════════════════════════════════════════════════════════════════╝
+
+┌─ INSTALLATION ─────────────────────────────────────────────────────┐
+│                                                                     │
+│  Step 1: Install Dependencies                                      │
+│  ────────────────────────────────────────────────────────────────  │
+│  $ pip install -r requirements.txt                                  │
+│                                                                     │
+│  Step 2: Start Application                                         │
+│  ────────────────────────────────────────────────────────────────  │
+│  $ python main.py                                                   │
+│                                                                     │
+│  Step 3: Test Alert System (Optional)                              │
+│  ────────────────────────────────────────────────────────────────  │
+│  $ python test_alert_system.py                                     │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ WHAT'S INCLUDED ──────────────────────────────────────────────────┐
+│                                                                     │
+│  ✓ main.py                  Flask app + Alert system               │
+│  ✓ requirements.txt         All dependencies                       │
+│  ✓ alarm.wav                Pre-generated alarm sound              │
+│  ✓ generate_alarm.py        Create custom alarms                  │
+│  ✓ test_alert_system.py     Test all components                   │
+│  ✓ SETUP_GUIDE.md           Installation guide                    │
+│  ✓ IMPLEMENTATION.md        Complete documentation                │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ HOW IT WORKS ─────────────────────────────────────────────────────┐
+│                                                                     │
+│  When "High" Threat Detected →                                     │
+│                                                                     │
+│  1. Desktop Notification Appears                                   │
+│     ┌─────────────────────────────────────────┐                   │
+│     │ ⚠️ IoT Security Alert                   │                   │
+│     │ High IoT Security Threat Detected!      │                   │
+│     │ Threat Level: High                      │                   │
+│     │ Confidence: 95.23%                      │                   │
+│     └─────────────────────────────────────────┘                   │
+│                                                                     │
+│  2. Alarm Sound Plays (in background)                              │
+│     Speaker: 🔊 Beep beep beep... (2 seconds)                     │
+│                                                                     │
+│  3. Flask Continues Normally                                       │
+│     ✓ No freezing, no delays                                       │
+│     ✓ User gets prediction response immediately                    │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ KEY FEATURES ─────────────────────────────────────────────────────┐
+│                                                                     │
+│  🎯 Threading        → Non-blocking alerts                         │
+│  🔊 Audio Alert      → Plays alarm.wav or alarm.mp3               │
+│  📲 Notifications    → Desktop pop-ups                             │
+│  🛡️  Error Handling   → Works even if modules missing              │
+│  📝 Modular          → Easy to customize                           │
+│  🧪 Test Suite       → Verify everything works                    │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ MAIN ALERT FUNCTION ──────────────────────────────────────────────┐
+│                                                                     │
+│  Location: main.py (lines 40-74)                                   │
+│                                                                     │
+│  def trigger_alert(message):                                       │
+│      """                                                           │
+│      Trigger desktop notification + alarm sound                   │
+│      Runs in background thread (non-blocking)                      │
+│      """                                                           │
+│                                                                     │
+│  Called When: threat_level == "High"                               │
+│  Triggered At: main.py (line 196) in predict() route              │
+│                                                                     │
+│  Example Call:                                                     │
+│      trigger_alert("Custom message here")                          │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ TESTING ──────────────────────────────────────────────────────────┐
+│                                                                     │
+│  Run Final Test:                                                   │
+│  $ python test_alert_system.py                                     │
+│                                                                     │
+│  Tests Verify:                                                     │
+│  ✓ Playsound module installed                                     │
+│  ✓ Plyer module installed                                         │
+│  ✓ Alarm file exists                                              │
+│  ✓ Desktop notification works                                     │
+│  ✓ Alarm sound works                                              │
+│  ✓ Threading works (non-blocking)                                │
+│  ✓ Full alert sequence works                                      │
+│                                                                     │
+│  Expected Output:                                                  │
+│  ┌─────────────────────────────────────────┐                      │
+│  │ ✓ playsound: Installed                 │                      │
+│  │ ✓ plyer: Installed                     │                      │
+│  │ ✓ alarm.wav: Ready                     │                      │
+│  │ ✓ All systems ready!                   │                      │
+│  └─────────────────────────────────────────┘                      │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ DEPENDENCIES ─────────────────────────────────────────────────────┐
+│                                                                     │
+│  Core (ML & Web):                                                  │
+│    • Flask 2.3.3                                                   │
+│    • TensorFlow 2.13.0                                             │
+│    • Scikit-learn 1.3.0                                            │
+│    • Pandas 2.0.3                                                  │
+│                                                                     │
+│  Alert System (NEW):                                               │
+│    • playsound 1.2.2   ← Play alarm sounds                        │
+│    • plyer 2.1.0       ← Desktop notifications                    │
+│                                                                     │
+│  Install All:                                                      │
+│    $ pip install -r requirements.txt                               │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ CUSTOMIZATION ────────────────────────────────────────────────────┐
+│                                                                     │
+│  Change Alert Message:                                             │
+│  ──────────────────────────────────────────────────────────────    │
+│  Edit main.py line 196:                                            │
+│    trigger_alert(f"Custom message: {threat_level}")                │
+│                                                                     │
+│  Change Notification Title:                                        │
+│  ──────────────────────────────────────────────────────────────    │
+│  Edit main.py line 53:                                             │
+│    title='Your Custom Title',                                      │
+│                                                                     │
+│  Use Different Alarm:                                              │
+│  ──────────────────────────────────────────────────────────────    │
+│  1. Replace alarm.wav with your file                              │
+│  2. Or download MP3: https://freesound.org/search/?q=alarm       │
+│                                                                     │
+│  Trigger on Different Threats:                                     │
+│  ──────────────────────────────────────────────────────────────    │
+│  Edit main.py line 195:                                            │
+│    if threat_level.lower() in ["high", "medium", "low"]:          │
+│        trigger_alert(...)                                          │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ TROUBLESHOOTING ──────────────────────────────────────────────────┐
+│                                                                     │
+│  ❌ "playsound not found"                                          │
+│  → pip install playsound                                           │
+│                                                                     │
+│  ❌ "plyer not found"                                              │
+│  → pip install plyer                                               │
+│                                                                     │
+│  ❌ "alarm.wav not found"                                          │
+│  → python generate_alarm.py                                        │
+│                                                                     │
+│  ❌ Notification doesn't appear                                    │
+│  → Windows: Check Settings → Notifications                         │
+│  → Run Python as Administrator                                     │
+│                                                                     │
+│  ❌ Flask freezes during alert                                     │
+│  → This shouldn't happen (uses threading)                          │
+│  → Reinstall: pip install --upgrade playsound                      │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ FILE STRUCTURE ───────────────────────────────────────────────────┐
+│                                                                     │
+│  IoT-Sentinel/                                                     │
+│  ├── main.py                 ← Flask app with alerts               │
+│  ├── requirements.txt        ← All dependencies                   │
+│  ├── alarm.wav               ← Alarm sound (pre-generated)         │
+│  ├── generate_alarm.py       ← Generate custom alarms              │
+│  ├── test_alert_system.py    ← Test suite                         │
+│  ├── SETUP_GUIDE.md          ← Installation guide                  │
+│  ├── IMPLEMENTATION.md       ← Full documentation                  │
+│  ├── model.keras             ← ML model                            │
+│  ├── encoder.pkl             ← Label encoder                       │
+│  ├── scaler.pkl              ← Feature scaler                      │
+│  ├── static/                 ← CSS, JS                             │
+│  └── templates/              ← HTML files                          │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ QUICK COMMANDS ───────────────────────────────────────────────────┐
+│                                                                     │
+│  Install dependencies:                                             │
+│  $ pip install -r requirements.txt                                  │
+│                                                                     │
+│  Start application:                                                │
+│  $ python main.py                                                   │
+│                                                                     │
+│  Test alert system:                                                │
+│  $ python test_alert_system.py                                     │
+│                                                                     │
+│  Generate alarm:                                                   │
+│  $ python generate_alarm.py                                        │
+│                                                                     │
+│  Access web interface:                                             │
+│  http://localhost:5000                                             │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ ALERT FLOW ───────────────────────────────────────────────────────┐
+│                                                                     │
+│  User Makes Prediction                                             │
+│         │                                                          │
+│         ↓                                                          │
+│  Model Analyzes Input                                              │
+│         │                                                          │
+│         ↓                                                          │
+│  Threat Level = ?                                                  │
+│         │                                                          │
+│    ┌────┴────────────────────┐                                     │
+│    ↓                         ↓                                      │
+│   LOW              ┌────────────────┐                              │
+│   MEDIUM      →    │  IS "HIGH"?    │                              │
+│   HIGH                    ↓                                         │
+│                           ↓                                         │
+│                    🚨 TRIGGER ALERT 🚨                             │
+│                           │                                         │
+│           ┌───────────────┼───────────────┐                        │
+│           ↓               ↓               ↓                        │
+│       Notification   Alarm Sound    Return Result                  │
+│       (Popup)        (Background)    (to User)                     │
+│           │               │               │                        │
+│           └───────────────┼───────────────┘                        │
+│                           ↓                                         │
+│                   User Sees Alert + Result                         │
+│                   (No freezing, instant)                           │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════╗
+║  ✅ IMPLEMENTATION COMPLETE - READY TO USE                        ║
+║                                                                     ║
+║  1. Run: pip install -r requirements.txt                            ║
+║  2. Run: python main.py                                             ║
+║  3. Open: http://localhost:5000                                     ║
+║  4. Test with High Threat values → Alert Triggers! 🎉              ║
+║                                                                     ║
+╚════════════════════════════════════════════════════════════════════╝

@@ -3,11 +3,31 @@ from flask_cors import CORS
 import pandas as pd
 import numpy as np
 import os
+import threading
+import time
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Dropout
 import pickle
+
+# Notification and Alarm Imports
+try:
+    from playsound import playsound
+except ImportError:
+    playsound = None
+
+try:
+    from plyer import notification
+except ImportError:
+    notification = None
+
+# Windows audio fallback
+try:
+    import winsound
+    windows_audio = True
+except ImportError:
+    windows_audio = False
 
 # Requirements:
 # flask
@@ -17,9 +37,100 @@ import pickle
 # scikit-learn
 # tensorflow
 # numpy
+# playsound      <- Audio playback
+# plyer          <- Desktop notifications
+# 
+# Note: winsound (Windows audio) is built-in on Windows
+# Note: time module is built-in Python
 
 app = Flask(__name__)
 CORS(app)
+
+# =====================================================
+# ALERT AND NOTIFICATION SYSTEM
+# =====================================================
+# Try to find alarm file (supports both .mp3 and .wav)
+ALARM_MP3 = os.path.join(os.path.dirname(__file__), 'alarm.mp3')
+ALARM_WAV = os.path.join(os.path.dirname(__file__), 'alarm.wav')
+ALARM_PATH = ALARM_MP3 if os.path.exists(ALARM_MP3) else ALARM_WAV
+
+def trigger_alert(message="High Traffic Detected in Network!"):
+    """
+    Trigger desktop notification and play alarm sound in a separate thread.
+    Prevents program freezing by running in background thread.
+    
+    Args:
+        message (str): Custom message for the notification
+    """
+    def alert_thread():
+        try:
+            # Desktop Notification
+            if notification:
+                notification.notify(
+                    title='IoT Security Alert',
+                    message=message,
+                    app_name='IoT Sentinel',
+                    timeout=10
+                )
+            else:
+                print("[WARNING] Plyer not installed. Skipping desktop notification.")
+                print(f"[ALERT] {message}")
+        except Exception as e:
+            print(f"[ERROR] Notification failed: {str(e)}")
+        
+        try:
+            # Play Alarm Sound - Try multiple methods
+            alarm_played = False
+            
+            # Method 1: Windows native audio (most reliable on Windows)
+            if windows_audio and os.path.exists(ALARM_PATH):
+                try:
+                    print(f"[AUDIO] Playing alarm via Windows: {ALARM_PATH}")
+                    winsound.PlaySound(ALARM_PATH, winsound.SND_FILENAME)
+                    alarm_played = True
+                    print("[AUDIO] Alarm played successfully!")
+                except Exception as e:
+                    print(f"[WARNING] Windows audio failed: {e}")
+            
+            # Method 2: Playsound fallback
+            if not alarm_played and playsound and os.path.exists(ALARM_PATH):
+                try:
+                    print(f"[AUDIO] Playing alarm via playsound: {ALARM_PATH}")
+                    playsound(ALARM_PATH)
+                    alarm_played = True
+                    print("[AUDIO] Alarm played successfully!")
+                except Exception as e:
+                    print(f"[WARNING] Playsound failed: {e}")
+            
+            # Method 3: Windows beep fallback
+            if not alarm_played and windows_audio:
+                try:
+                    print("[AUDIO] Windows beep fallback activated")
+                    for i in range(4):
+                        winsound.Beep(1000, 500)  # 1000 Hz for 500ms
+                        if i < 3:
+                            import time
+                            time.sleep(200/1000)
+                    alarm_played = True
+                    print("[AUDIO] Beep alarm played successfully!")
+                except Exception as e:
+                    print(f"[WARNING] Windows beep failed: {e}")
+            
+            if not alarm_played:
+                if not os.path.exists(ALARM_PATH):
+                    print("[WARNING] No alarm file found (alarm.mp3 or alarm.wav).")
+                    print("          Run 'python generate_alarm.py' to create one.")
+                if not playsound and not windows_audio:
+                    print("[WARNING] No audio playback methods available.")
+                
+        except Exception as e:
+            print(f"[ERROR] Alarm sound failed: {str(e)}")
+    
+    # Run alert in background thread to prevent freezing
+    alert_thread_obj = threading.Thread(target=alert_thread, daemon=True)
+    alert_thread_obj.start()
+
+# =====================================================
 
 DATASET_PATH = 'attached_assets/dataset_1767512921141.xlsx'
 MODEL_PATH = 'model.keras'
@@ -119,6 +230,12 @@ def predict():
         
         # Format probabilities for the graph
         probs = {le_target.classes_[i]: float(prediction[0][i]) for i in range(len(le_target.classes_))}
+        
+        # =====================================================
+        # TRIGGER ALERT IF HIGH THREAT DETECTED
+        # =====================================================
+        if threat_level.lower() == "high":
+            trigger_alert(f"High IoT Security Threat Detected!\nThreat Level: {threat_level}\nConfidence: {confidence*100:.2f}%")
         
         return jsonify({
             'threat_level': threat_level,
